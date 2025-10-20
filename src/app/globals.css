@@ -1,26 +1,329 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== NAVBAR ===== */
+.navbar-centered {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 80%;
+  max-width: 1100px;
+  padding: 10px 30px;
+  z-index: 999;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1b5e20;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #1b5e20;
+}
+
+.book-btn {
+  border: 2px solid #1b5e20;
+  padding: 8px 18px;
+  border-radius: 30px;
+  color: #1b5e20;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.book-btn:hover {
+  background: #1b5e20;
+  color: #fff;
+}
+
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* full tinggi layar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('https://www.bunihayu.com/images/gallery-16.jpg');
+  background-size: cover; /* biar gambar memenuhi lebar & tinggi */
+  background-position: center center; /* fokus di tengah */
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+
+.hero h1 {
+  font-size: 85px;
+  margin-bottom: 60px;
+  color: #ffffff;
+}
+
+.experience-section h2 span {
+  color: #81c784;
+}
+.hero h1 span {
+  color: #81c784;
+}
+
+.hero p {
+  font-size: 24px;
+  color: #81c784;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.5;
+  
+}
+
+.hero button {
+  margin-top: 24px;
+  padding: 12px 32px;
+  background-color: #1b5e20;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.hero button:hover {
+  background-color: #2e7d32;
+}
+
+/* ===== EXPERIENCE SECTION ===== */
+.experience-section {
+  background-color: #1b4332;
+  background-image: url('/images/bg-pattern.png'); 
+  background-size: cover;
+  background-repeat: no-repeat;
+  text-align: center;
+  padding: 100px 20px;
+  color: #ffffff;
+}
+
+.experience-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+  color: #ffffff;
+}
+
+.experience-section h2 span {
+  color: #81c784;
+}
+
+.experience-grid {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.experience-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 450px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.experience-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.experience-card h3 {
+  font-size: 1.5rem;
+  margin-top: 20px;
+  color: #c8e6c9;
+}
+
+.experience-card p {
+  padding: 0 25px 25px;
+  font-size: 1rem;
+  color: #e0f2f1;
+  line-height: 1.6;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .experience-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .experience-card {
+    max-width: 90%;
+  }
+
+  .experience-section h2 {
+    font-size: 2rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ===== FACILITIES ===== */
+.facilities {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #f9fbe7;
+}
+
+.facilities h2 {
+  font-size: 2rem;
+  color: #1b5e20;
+  margin-bottom: 10px;
+}
+
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.facility-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.facility-card:hover {
+  transform: translateY(-5px);
+}
+
+.facility-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+/* ===== ACCOMMODATION ===== */
+.accommodation {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.accommodation-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.option {
+  background-color: #f1f8e9;
+  border-radius: 10px;
+  padding: 20px;
+  width: 280px;
+  transition: transform 0.3s ease;
+}
+
+.option:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials {
+  background-color: #e8f5e9;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.testimonial-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.testimonial {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial cite {
+  display: block;
+  margin-top: 10px;
+  color: #2e7d32;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background-color: #1b5e20;
+  color: #ffffff;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.newsletter input {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  margin: 8px;
+  width: 220px;
+}
+
+.newsletter button {
+  background-color: #43a047;
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.social-links a {
+  margin: 0 10px;
+  color: #c8e6c9;
+  text-decoration: none;
+}
+
+.footer-note {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #a5d6a7;
+}
+footer a:hover {
+  color: #ffffff;
 }

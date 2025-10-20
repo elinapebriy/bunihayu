@@ -1,103 +1,194 @@
-import Image from "next/image";
+// src/app/page.js
+import './globals.css';
+
+
+export const metadata = {
+  title: 'Bunihayu Forest Glamping',
+  description: 'Experience the Forest - Book your glamping adventure now!',
+  icons: { icon: '/favicon.ico' },
+};
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main>
+      {/* NAVBAR */}
+      <header className="navbar-centered">
+        <div className="navbar-inner">
+          <div className="logo">BUNIHAYU Forest</div>
+          <nav className="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/room">Room</a>
+            <a href="/gallery">Gallery</a>
+            <a href="/contact">Contact</a>
+          </nav>
+          <a href="/book" className="book-btn">Book Now</a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </header>
+
+      {/* ===== HERO SECTION ===== */}
+      <section
+        className="hero"
+        style={{
+          backgroundImage: 'url("https://www.bunihayu.com/images/gallery-15.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          color: '#fff',
+        }}
+      >
+        <div className="hero-overlay">
+          <h1>Reconnect with <span>Nature</span></h1>
+          <p>
+            Book your unforgettable glamping experience at Bunihayu Forest 
+            where tranquility meets comfort.
+          </p>
+          <button>Book Now</button>
+        </div>
+      </section>
+
+<section className="experience-section">
+  <h2>Experience the <span>Forest</span></h2>
+  <div className="experience-grid">
+    <div className="experience-card">
+      <img src="https://www.bunihayu.com/images/image-waterfall.jpg" alt="Waterfall" />
+      <h3>Waterfall</h3>
+      <p>
+        Curug Cinangrang, air terjun tersembunyi dengan ketinggian 20 meter, 
+        menghadirkan suasana tenang dengan gemericik air alami dan udara segar pegunungan.
+      </p>
     </div>
+<div className="experience-card">
+      <img src="https://www.bunihayu.com/images/image-hot-spring-pools.jpg" alt="Hot Spring Pools" />
+      <h3>Hot Spring Pools</h3>
+      <p>
+        Curug Cinangrang, air terjun tersembunyi dengan ketinggian 20 meter, 
+        menghadirkan suasana tenang dengan gemericik air alami dan udara segar pegunungan.
+      </p>
+    </div>
+    
+    <div className="experience-card">
+      <img src="https://www.bunihayu.com/images/image-glamping.jpg" alt="Glamping" />
+      <h3>Glamping</h3>
+      <p>
+        Nikmati sensasi berendam di kolam air panas alami di tengah hutan, 
+        ditemani suara sungai yang menenangkan dan panorama alam yang memanjakan mata.
+      </p>
+    </div>
+  </div>
+</section>
+
+      {/* ===== FACILITIES SECTION ===== */}
+      <section className="facilities">
+        <h2>Our Glamping Facilities</h2>
+        <p>
+          Enjoy modern comfort and nature-inspired experiences designed to make
+          your stay unforgettable at Bunihayu Forest.
+        </p>
+
+        <div className="facility-grid">
+          <div className="facility-card">
+            <img src="kitchen.png" alt="Kitchen" />
+            <h3>Kitchen</h3>
+            <p>
+              Relax in our crystal-clear mountain pool surrounded by lush forest views.
+            </p>
+          </div>
+
+          <div className="facility-card">
+            <img src="mosque.png" />
+            <h3>Mosque</h3>
+            <p>
+              Gather around a warm campfire under the stars with family and friends.
+            </p>
+          </div>
+
+          <div className="facility-card">
+            <img src="toilet.png" alt="Toilet" />
+            <h3>Toilet</h3>
+            <p>
+              Dine with a view — serving fresh local dishes and forest-inspired drinks.
+            </p>
+          </div>
+
+          <div className="facility-card">
+            <img src="bbq.png" alt="BBQ-Package" />
+            <h3>BBQ Package</h3>
+            <p>
+              Start your morning with peaceful yoga surrounded by the sounds of nature.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== ACCOMMODATION OPTIONS ===== */}
+      <section className="accommodation">
+        <h2>Where Would You Like to Stay?</h2>
+        <div className="accommodation-options">
+          <div className="option">
+            <h3>Villa Bunihayu</h3>
+            <p>Modern minimalist villas with stunning panoramic forest views.</p>
+          </div>
+          <div className="option">
+            <h3>Nature Camp</h3>
+            <p>Comfortable glamping tents with the authentic sound of the forest.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== TESTIMONIALS ===== */}
+
+      
+      <section className="testimonials">
+        <h2>What Our Guests Say</h2>
+        <div className="testimonial-list">
+          <div className="testimonial">
+            <p>
+              “Staying at Bunihayu was an unforgettable experience. The villas are
+              beautifully designed, and the surroundings are peaceful and serene.”
+            </p>
+            <cite>- Taylor Swift</cite>
+          </div>
+
+          <div className="testimonial">
+            <p>
+              “I loved the tranquility and natural atmosphere. Perfect for a weekend
+              escape from the city!”
+            </p>
+            <cite>- Sabrina Carpenter</cite>
+          </div>
+        </div>
+      </section>
+
+      
+
+      {/* ===== FOOTER ===== */}
+      <footer>
+        <div className="footer-content">
+          <form className="newsletter">
+            <label htmlFor="email">Subscribe to Our Newsletter</label>
+            <input type="email" id="email" placeholder="Enter your email" />
+            <button type="submit">Subscribe</button>
+          </form>
+
+          <div className="social-links">
+            <a
+              href="https://www.instagram.com/bunihayu.forest/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://youtu.be/e5zIXf1thbw?si=ZBhzeVvoLh8D1J8i"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YouTube
+            </a>
+          </div>
+        </div>
+        <p className="footer-note">© 2025 Bunihayu Forest Glamping. All rights reserved.</p>
+      </footer>
+    </main>
   );
 }
